@@ -13,3 +13,7 @@ python tracker.py summary
 ## Author
 
 Hanaan Mir
+
+## License
+
+MIT
