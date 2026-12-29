@@ -1,5 +1,6 @@
 """A simple command-line expense tracker backed by a CSV file."""
 import csv
+import math
 import sys
 from datetime import date
 from pathlib import Path
@@ -9,7 +10,15 @@ def ensure_file():
   if not CSV_FILE.exists():
     with CSV_FILE.open("w", newline="") as f:
       csv.writer(f).writerow(FIELDS)
+def is_valid_amount(amount):
+  try:
+    return math.isfinite(float(amount))
+  except ValueError:
+    return False
 def add(category, amount, note=""):
+  if not is_valid_amount(amount):
+    print(f"Invalid amount: '{amount}' (expected a number such as 12.50)")
+    return
   ensure_file()
   with CSV_FILE.open("a", newline="") as f:
     csv.writer(f).writerow([date.today().isoformat(), category, amount, note])
